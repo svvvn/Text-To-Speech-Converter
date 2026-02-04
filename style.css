@@ -1,0 +1,250 @@
+/* Reset & fonts */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #15181b, #4ca1af);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background 0.3s;
+}
+
+body.light {
+    background: linear-gradient(135deg, #39a6b4, #fbfbfb);
+}
+
+/* Mode toggle button */
+.mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}
+
+.mode-toggle button {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    padding: 10px 14px;
+    font-size: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+}
+
+.mode-toggle button:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+/* Hero container */
+.hero {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 50px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.18);
+    transition: all 0.3s;
+}
+
+body.light .hero {
+    background: rgba(255,255,255,0.4);
+    border: 1px solid rgba(0,0,0,0.15);
+}
+
+/* Heading */
+.hero h1 {
+    color: #fff;
+    font-weight: 600;
+    font-size: 42px;
+    margin-bottom: 30px;
+    text-align: center;
+    text-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+.hero h1 span {
+    color: #ff6b81;
+}
+
+/* Textarea */
+textarea {
+    width: 100%;
+    min-height: 150px;
+    max-height: 300px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border: none;
+    font-size: 18px;
+    color: #fff;
+    resize: none;
+    outline: none;
+    transition: all 0.3s;
+}
+
+body.light textarea {
+    background: rgba(255,255,255,0.35);
+    color: #000;
+}
+
+textarea:focus {
+    outline: 2px solid #ff6b81;
+    background: rgba(255,255,255,0.25);
+}
+
+textarea::placeholder {
+    color: rgba(255,255,255,0.7);
+    font-style: italic;
+    transition: 0.3s;
+}
+
+textarea:focus::placeholder {
+    color: rgba(255,255,255,0.4);
+}
+
+/* Controls */
+.controls {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.controls label {
+    color: #fff;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+body.light .controls label {
+    color: #000;
+}
+
+.controls input[type=range] {
+    width: 150px;
+}
+
+/* Row buttons/select */
+.row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Custom select */
+.select-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+select {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 16px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+body.light select {
+    color: #1e1717;
+    background: rgba(255,255,255,0.35);
+    border: 1px solid rgba(0,0,0,0.15);
+}
+
+/* Dark mode select fix */
+body:not(.light) select {
+    color: #fff;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.select-wrapper .select-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #fff;
+}
+
+body.light .select-wrapper .select-icon {
+    color: #1e1717;
+}
+
+/* Buttons */
+button {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #ff6b81, #ff9a8b);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 107, 129, 0.4);
+}
+
+/* Custom alert */
+#customAlert {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff6b81;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    z-index: 1000;
+}
+
+#customAlert.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#customAlert.shake {
+    animation: shake 0.6s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(-50%); }
+    20%, 60% { transform: translateX(-55%); }
+    40%, 80% { transform: translateX(-45%); }
+}

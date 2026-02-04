@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Text To Speech</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+</head>
+<body>
+  <!-- Mode Toggle -->
+  <div class="mode-toggle">
+    <button id="modeBtn">pm</button>
+  </div>
+
+  <div class="hero">
+    <h1>Text To Speech <span>Converter</span></h1>
+
+    <textarea placeholder="Write anything here..."></textarea>
+
+    <div class="controls">
+      <label>Speed: <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1"></label>
+      <label>Pitch: <input type="range" id="pitch" min="0" max="2" step="0.1" value="1"></label>
+    </div>
+
+    <div class="row">
+      <div class="select-wrapper">
+        <select></select>
+        <i class="fas fa-chevron-down select-icon"></i>
+      </div>
+      <button id="listenBtn"><i class="fas fa-headphones"></i> Listen</button>
+    </div>
+  </div>
+
+  <!-- Custom alert -->
+  <div id="customAlert" class="hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
